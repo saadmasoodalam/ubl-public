@@ -11,7 +11,7 @@
 **Original documentation release:** v1.0.0-review<br>
 **Original version DOI:** https://doi.org/10.5281/zenodo.23845298<br>
 **Concept DOI (all versions):** https://doi.org/10.5281/zenodo.23845297  
-**Status:** Runnable public-contract reference and frozen-contract review material; November 27 supplemental research update prepared
+**Status:** Runnable public-contract reference and frozen-contract review material; November 27 research supplement archived
 
 This repository contains a limited public review package for the **Universal Binary Language (UBL)** kernel. The primary implementation repository remains private.
 
@@ -20,6 +20,32 @@ independent illustration derived from the published contract, with explicit
 limits; it is not a release of the private compiler or RTL.
 
 UBL v1.0 defines an 8-bit U-Atom with a seven-bit payload and a Bit-0 memory/persistence routing bit. The public claim is deliberately narrow: ordered U-Atom streams combine deterministic volatile/persistent state routing with occurrence-aware execution identity and a frozen control model.
+
+## Edit your first UBL temperature program
+
+Open `examples/temperature.ubl` in this checkout. It contains two actions in a small educational notation for the public contract.
+
+```text
+transient reading
+append reading when reading >= 70
+```
+
+From the repository directory, run this offline with Python 3.11 or later.
+
+```sh
+python -m conformance.program examples/temperature.ubl
+```
+
+The default readings are 69, 70 and 71. Change only `70` in the file to `71` and run the same command again.
+
+| Threshold in the file | Emitted bytes | Final current | Alarm ledger |
+| --- | --- | --- | --- |
+| 70 | `8A 8C 8D 8E 8F` | 71 | `[70, 71]` |
+| 71 | `8A 8C 8E 8F` | 71 | `[71]` |
+
+The missing byte is `8D`. Its low bit requested an append of 70. The preceding `8C` still updates the current reading to 70. To check the edit, add `--expect '8A 8C 8E 8F'`. With the original source that check reports the first mismatch at occurrence 3. Try `--readings 125` to see `06 FA 06 FB`, with a separate escape for each literal. Add `--json` for the state after each byte.
+
+The first line applies to every reading. An optional second line applies when the reading reaches its threshold. Either line accepts `transient reading` or `append reading`. Values range from 0 through 127. For example, writing `append reading when reading > 70` produces a line 2 error showing the supported `>=` form. The runner uses the public reference with its illustrative zero seed and emits unframed bytes. This exercise is available in the Git checkout and postdates the November 27 archive.
 
 ## Try it in one minute
 
@@ -77,7 +103,7 @@ value are explicit demonstration choices. See [limitations](conformance/GAPS.md)
 
 ## November 27 research supplement
 
-[Native execution and practical state-routing validation](NATIVE-EXECUTION-RESEARCH.md) reports bounded native software results, including the original implementation, optional dispatcher and equal-contract packed8 comparison with code-size and wire-density tradeoffs. Private implementations and raw measurements are not included. The independent public lifecycle illustration is runnable with `python -m conformance.lifecycle`; its default alarm ledger is `[90, 91, 90, 91]`. It does not reproduce the native measurements. The previously archived version DOI above still identifies the November 14 ZIP; the supplement's version-specific DOI will be added only after verification.
+[Native execution and practical state-routing validation](NATIVE-EXECUTION-RESEARCH.md) reports bounded native software results, including the original implementation, optional dispatcher and equal-contract packed8 comparison with code-size and wire-density tradeoffs. Private implementations and raw measurements are not included. The independent public lifecycle illustration is runnable with `python -m conformance.lifecycle`; its default alarm ledger is `[90, 91, 90, 91]`. It does not reproduce the native measurements. The previously archived version DOI above still identifies the November 14 ZIP; the November 27 supplement is archived at [10.5281/zenodo.24572207](https://doi.org/10.5281/zenodo.24572207).
 
 ## Public material
 

@@ -18,6 +18,8 @@ The following may be discussed and cited publicly:
 - public whitepapers and review questions
 - the independent, partial Python reference and editable example in
   `conformance/`, derived only from the public contract
+- the two-line temperature lesson in `examples/temperature.ubl`, which
+  exercises the same published actions with synthetic readings
 
 The runnable reference is explanatory, not normative. Its demonstration choices
 and unspecified behavior are listed in [conformance/GAPS.md](conformance/GAPS.md).
