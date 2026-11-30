@@ -27,6 +27,7 @@ jobs:
         run: python -m unittest discover -s conformance -p 'test_*.py' -v
       - name: Run the public quick-start examples
         run: |
+          python -m conformance.program examples/temperature.ubl --expect '8A 8C 8D 8E 8F'
           python -m conformance.demo
           python -m conformance.lifecycle
           python -m conformance.reference --atoms '21 22 ff 21'

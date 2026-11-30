@@ -1,12 +1,13 @@
 cff-version: 1.2.0
 title: "UBL Kernel v1.0 — Native Execution and Practical State-Routing Validation"
-message: "Cite this supplemental public research snapshot. Use its verified Zenodo version DOI once issued; README identifies earlier immutable archives."
+message: "Cite this supplemental public research snapshot. The DOI identifies the November 27 archive."
 type: software
 authors:
   - family-names: Masood
     given-names: Saad
     orcid: "https://orcid.org/0009-0005-0796-7198"
 version: "public-research-2026-11-27"
+doi: "10.5281/zenodo.24572207"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/saadmasoodalam/ubl-public"
 url: "https://github.com/saadmasoodalam/ubl-public"
