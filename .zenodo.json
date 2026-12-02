@@ -1,10 +1,10 @@
 {
-  "title": "UBL Kernel v1.0 — Native Execution and Practical State-Routing Validation",
-  "version": "public-research-2026-11-27",
+  "title": "UBL Kernel v1.0 — Paired Native Efficiency Scorecard",
+  "version": "public-research-2026-12-03",
   "upload_type": "software",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "publication_date": "2026-11-27",
+  "publication_date": "2026-12-03",
   "creators": [
     {
       "name": "Masood, Saad",
@@ -12,7 +12,7 @@
       "affiliation": "theDaDaist"
     }
   ],
-  "description": "<p>Supplemental research update for the frozen Universal Binary Language (UBL) Kernel v1.0.0. Includes the existing independent public Python contract reference and temperature example, an additional editable two-state lifecycle illustration, public tests and a bounded native instruction-count research summary. Run python -m conformance.lifecycle and python -m unittest discover -s conformance -p 'test_*.py' -v with Python 3.11+ and no extra packages.</p><p>The report separates author-reported private native measurements from publicly runnable examples. It includes equal-contract original/optional/packed8 instruction counts, fixed inventory and code-size tradeoffs, and the dominant SHA-256 work. It does not establish architectural superiority, physical timing or energy, complete conformance, power-loss durability or novelty. The private implementation and raw profiles are withheld; the public illustration does not reproduce those measurements.</p><p>CC BY 4.0 applies only to this public archive. The previous November 14 runnable archive DOI 10.5281/zenodo.24209493 and original October archive DOI 10.5281/zenodo.23845298 remain distinct version records. No new kernel version.</p>",
+  "description": "<p>Saad Masood reports a paired native efficiency study of three synthetic motor-telemetry workloads for Universal Binary Language (UBL) Kernel v1.0.0. The scorecard reports decisions per second, uncertainty intervals, instruction counts, executable size, working memory, wire traffic and separate hardware estimates.</p><p>Fixed-size occurrence hashing increased throughput by 10.15–10.63% for UBL and 9.02–10.21% for the conventional packed-byte implementation on the tested CPU. Comparing both implementations under the same hash left their relative speed unresolved. Energy and peak stack remain unmeasured. The native results are author-reported and the benchmark implementations are private.</p><p>The CC BY 4.0 archive includes an independent public reference, an editable temperature program, a motor lifecycle illustration and 31 tests. With Python 3.11 or later, run <code>python -m conformance.program examples/temperature.ubl</code> from the extracted archive. The default program produces the byte stream <code>8A 8C 8D 8E 8F</code> and alarm ledger <code>[70, 71]</code>.</p>",
   "keywords": [
     "Universal Binary Language",
     "public-contract reference",
@@ -36,6 +36,11 @@
     {
       "identifier": "10.5281/zenodo.24209493",
       "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24572207",
+      "relation": "isNewVersionOf",
       "resource_type": "software"
     }
   ]

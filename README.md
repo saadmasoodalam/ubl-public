@@ -11,7 +11,7 @@
 **Original documentation release:** v1.0.0-review<br>
 **Original version DOI:** https://doi.org/10.5281/zenodo.23845298<br>
 **Concept DOI (all versions):** https://doi.org/10.5281/zenodo.23845297  
-**Status:** Runnable public-contract reference and frozen-contract review material; November 27 research supplement archived
+**Current research snapshot:** [Paired native efficiency scorecard](MOTOR-EFFICIENCY.md) · December 3, 2026
 
 This repository contains a limited public review package for the **Universal Binary Language (UBL)** kernel. The primary implementation repository remains private.
 
@@ -45,7 +45,7 @@ The default readings are 69, 70 and 71. Change only `70` in the file to `71` and
 
 The missing byte is `8D`. Its low bit requested an append of 70. The preceding `8C` still updates the current reading to 70. To check the edit, add `--expect '8A 8C 8E 8F'`. With the original source that check reports the first mismatch at occurrence 3. Try `--readings 125` to see `06 FA 06 FB`, with a separate escape for each literal. Add `--json` for the state after each byte.
 
-The first line applies to every reading. An optional second line applies when the reading reaches its threshold. Either line accepts `transient reading` or `append reading`. Values range from 0 through 127. For example, writing `append reading when reading > 70` produces a line 2 error showing the supported `>=` form. The runner uses the public reference with its illustrative zero seed and emits unframed bytes. This exercise is available in the Git checkout and postdates the November 27 archive.
+The first line applies to every reading. An optional second line applies when the reading reaches its threshold. Either line accepts `transient reading` or `append reading`. Values range from 0 through 127. For example, writing `append reading when reading > 70` produces a line 2 error showing the supported `>=` form. The runner uses the public reference with its illustrative zero seed and emits unframed bytes. The December 3 research snapshot includes this exercise.
 
 ## Try it in one minute
 
@@ -101,6 +101,10 @@ The model has an unbounded ledger and deliberately leaves unspecified framing
 and patch behavior unresolved. Its zero EventID seed and symbolic `None` reset
 value are explicit demonstration choices. See [limitations](conformance/GAPS.md).
 
+## December 3 efficiency scorecard
+
+Across three synthetic motor workloads, fixed-size hashing increased UBL throughput by 10.15–10.63% and conventional packed-byte throughput by 9.02–10.21%. With the same hash, each comparison interval included zero. Energy and peak stack remain unmeasured. The report gives the per-input timings, uncertainty and resource costs. [Public scorecard](MOTOR-EFFICIENCY.md)
+
 ## November 27 research supplement
 
 [Native execution and practical state-routing validation](NATIVE-EXECUTION-RESEARCH.md) reports bounded native software results, including the original implementation, optional dispatcher and equal-contract packed8 comparison with code-size and wire-density tradeoffs. Private implementations and raw measurements are not included. The independent public lifecycle illustration is runnable with `python -m conformance.lifecycle`; its default alarm ledger is `[90, 91, 90, 91]`. It does not reproduce the native measurements. The previously archived version DOI above still identifies the November 14 ZIP; the November 27 supplement is archived at [10.5281/zenodo.24572207](https://doi.org/10.5281/zenodo.24572207).
@@ -121,6 +125,8 @@ value are explicit demonstration choices. See [limitations](conformance/GAPS.md)
 https://dadastore.co/research/papers/ubl-kernel-v1.html
 
 ## Citation
+
+For the December 3 scorecard, cite Saad Masood, *UBL Kernel v1.0 — Paired Native Efficiency Scorecard*, version `public-research-2026-12-03` (2026). [Tagged release](https://github.com/saadmasoodalam/ubl-public/releases/tag/public-research-2026-12-03)
 
 For the runnable Python reference, cite:
 
