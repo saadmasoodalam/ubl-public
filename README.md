@@ -11,7 +11,7 @@
 **Original documentation release:** v1.0.0-review<br>
 **Original version DOI:** https://doi.org/10.5281/zenodo.23845298<br>
 **Concept DOI (all versions):** https://doi.org/10.5281/zenodo.23845297  
-**Current research snapshot:** [Paired native efficiency scorecard](MOTOR-EFFICIENCY.md) · December 3, 2026
+**Current research snapshot:** [Paired native efficiency scorecard](MOTOR-EFFICIENCY.md) · [December 3 Zenodo archive](https://doi.org/10.5281/zenodo.24761787)
 
 This repository contains a limited public review package for the **Universal Binary Language (UBL)** kernel. The primary implementation repository remains private.
 
@@ -126,7 +126,7 @@ https://dadastore.co/research/papers/ubl-kernel-v1.html
 
 ## Citation
 
-For the December 3 scorecard, cite Saad Masood, *UBL Kernel v1.0 — Paired Native Efficiency Scorecard*, version `public-research-2026-12-03` (2026). [Tagged release](https://github.com/saadmasoodalam/ubl-public/releases/tag/public-research-2026-12-03)
+For the December 3 scorecard, cite Saad Masood, *UBL Kernel v1.0 — Paired Native Efficiency Scorecard*, version `public-research-2026-12-03` (2026). [Version DOI](https://doi.org/10.5281/zenodo.24761787) · [Tagged release](https://github.com/saadmasoodalam/ubl-public/releases/tag/public-research-2026-12-03)
 
 For the runnable Python reference, cite:
 
