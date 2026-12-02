@@ -1,21 +1,26 @@
 cff-version: 1.2.0
-title: "UBL Kernel v1.0 — Native Execution and Practical State-Routing Validation"
-message: "Cite this supplemental public research snapshot. The DOI identifies the November 27 archive."
+title: "UBL Kernel v1.0 — Paired Native Efficiency Scorecard"
+message: "Cite this tagged research snapshot. The concept DOI identifies the release family."
 type: software
 authors:
   - family-names: Masood
     given-names: Saad
     orcid: "https://orcid.org/0009-0005-0796-7198"
-version: "public-research-2026-11-27"
-doi: "10.5281/zenodo.24572207"
+version: "public-research-2026-12-03"
+date-released: 2026-12-03
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.23845297"
+    description: "Concept DOI for all versions"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/saadmasoodalam/ubl-public"
-url: "https://github.com/saadmasoodalam/ubl-public"
+url: "https://github.com/saadmasoodalam/ubl-public/releases/tag/public-research-2026-12-03"
 abstract: >-
-  Supplemental native execution research summary and independent runnable Python
-  reference with a lifecycle illustration. The frozen kernel is unchanged. Native
-  measurements are author-reported; private implementation and raw profiles are
-  not part of this archive. No physical performance advantage is claimed.
+  Paired native motor telemetry measurements on three inputs show a shared speed
+  gain from fixed-size occurrence hashing. The relative speed of UBL and the
+  conventional implementation remains unresolved. The public archive includes
+  an editable temperature program and independent behavior tests. The native
+  timing results are author-reported. Energy and peak stack are unmeasured.
 keywords:
   - universal binary language
   - public-contract reference
