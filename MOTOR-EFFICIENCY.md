@@ -1,10 +1,24 @@
 # UBL motor telemetry efficiency scorecard
 
-Saad Masood · December 3, 2026 · UBL Kernel v1.0.0 · Public research report (Class P) · CC BY 4.0
+Saad Masood · Revised December 11, 2026 · UBL Kernel v1.0.0 · Public research report (Class P) · CC BY 4.0
 
 **Using a fixed-size hash increased native motor-processing throughput in both implementations.** Across three inputs, UBL processed 10.15–10.63% more decisions per second and the conventional packed-byte implementation processed 9.02–10.21% more. When both implementations used the same hash method, all six intervals for the throughput difference included zero. This experiment leaves their relative speed unresolved.
 
-## What was timed
+## December 11 update: CPU SHA and processing stack
+
+On three 1,000-decision motor inputs, CPU SHA instructions increased throughput over portable fixed-size hashing by **3.50–3.51× for UBL** and **3.52–3.53× for the conventional receiver**. This separate timing study used an Intel Xeon host and GCC 13.3.0. With acceleration enabled on both receivers, one of the three paired comparison intervals included parity. These measurements cannot establish a speed advantage from the position of the action bit.
+
+| Hash path | UBL linked text | Conventional linked text | UBL observed stack depth | Conventional observed stack depth |
+|---|---:|---:|---:|---:|
+| Portable fixed-size | 9,116 B | 8,652 B | 848 B | 864 B |
+| CPU acceleration active | 9,876 B | 9,412 B | 400 B | 416 B |
+| Same executable on emulated older x86 | 9,876 B | 9,412 B | 848 B | 864 B |
+
+A separate Linux x86-64 study using GCC 13.3.0 measured the deepest stack write during motor processing. The three inputs and two stack fill patterns agreed for every configuration. All 24 complete traces matched the independent reference. Streaming used 784 bytes in both receivers. The measurements exclude input storage, caller-owned results and file I/O. Untouched stack reservations and interrupt handling can require additional space.
+
+For deployment, the fallback matters: a UBL executable that touched 400 bytes with acceleration touched 848 bytes on emulated older x86. Fallback throughput, device-wide worst-case stack and physical energy remain unmeasured.
+
+## December 3 study: what was timed
 
 One decision consumes a synthetic temperature and current reading. Over 1,000 decisions each implementation made 2,000 transient updates and recorded the same 32 trips and 32 recoveries in order. Both computed the same SHA-256 occurrence history. The experiment compared streaming and fixed-size ways to compute that hash within each implementation.
 

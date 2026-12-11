@@ -103,7 +103,7 @@ value are explicit demonstration choices. See [limitations](conformance/GAPS.md)
 
 ## December 3 efficiency scorecard
 
-Across three synthetic motor workloads, fixed-size hashing increased UBL throughput by 10.15–10.63% and conventional packed-byte throughput by 9.02–10.21%. With the same hash, each comparison interval included zero. Energy and peak stack remain unmeasured. The report gives the per-input timings, uncertainty and resource costs. [Public scorecard](MOTOR-EFFICIENCY.md)
+Across three synthetic motor workloads, CPU SHA increased throughput about 3.5× for both native receivers compared with portable fixed-size hashing. UBL touched 400 bytes of processing stack on accelerated x86 and 848 bytes on the emulated fallback. The scorecard reports the conventional results alongside UBL, the executable size cost and the limits of the measurements. [Public scorecard](MOTOR-EFFICIENCY.md)
 
 ## November 27 research supplement
 
