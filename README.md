@@ -146,6 +146,9 @@ https://doi.org/10.5281/zenodo.23845297
 
 ## Feedback requested
 
+Join [UBL GitHub Discussions](https://github.com/saadmasoodalam/ubl-public/discussions) for public technical questions, research feedback, prior art and collaboration. For confidential inquiries see [CONTACT.md](CONTACT.md).
+
+
 The most useful feedback is technical criticism rather than endorsement. In particular:
 
 - prior art or equivalent architectures
