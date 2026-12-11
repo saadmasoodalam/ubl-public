@@ -2,7 +2,7 @@
 
 Saad Masood · Revised December 11, 2026 · UBL Kernel v1.0.0 · Public research report (Class P) · CC BY 4.0
 
-**Using a fixed-size hash increased native motor-processing throughput in both implementations.** Across three inputs, UBL processed 10.15–10.63% more decisions per second and the conventional packed-byte implementation processed 9.02–10.21% more. When both implementations used the same hash method, all six intervals for the throughput difference included zero. This experiment leaves their relative speed unresolved.
+**In the December 3 study, using a fixed-size hash increased native motor-processing throughput in both implementations.** Across three inputs, UBL processed 10.15–10.63% more decisions per second and the conventional packed-byte implementation processed 9.02–10.21% more. When both implementations used the same hash method, all six intervals for the throughput difference included zero. This experiment leaves their relative speed unresolved.
 
 ## December 11 update: CPU SHA and processing stack
 
@@ -50,7 +50,7 @@ The prespecified comparison used 20 cycles of four order-balanced rounds per inp
 | --- | --- |
 | CPU instructions | In a separate GCC 13.3.0 instruction-count study on the same three inputs, fixed-size hashing reduced guest instructions by about 9.26% on UBL and 9.18% on the comparator. |
 | Executable size | On the timing host, UBL executable code grew from 8,270 to 8,542 bytes (+272). Conventional code grew from 7,782 to 8,062 bytes (+280). |
-| Working memory and storage | Both used a 320-byte state context, a six-byte output buffer and a 256-slot ledger. Each accepted event used one byte of ledger payload. Peak stack remains unmeasured. |
+| Working memory and storage | Both used a 320-byte state context, a six-byte output buffer and a 256-slot ledger. Each accepted event used one byte of ledger payload. The December 11 update above reports observed processing stack depth for each hash path. |
 | Wire traffic | Both emitted 2,435, 2,437 and 2,438 bytes on inputs A, B and C respectively, including frames and escapes. |
 | Energy | Joules per 1,000 decisions remain unmeasured. The host exposed no energy counter. |
 | Separate hardware evidence | In a 64-slot RTL telemetry simulation both designs updated accepted ordinary data on its sampling edge. A separate eight-seed FPGA routing study estimated mean maximum clocks of 163.4 MHz for UBL and 185.3 MHz for the comparator. Each mapped to 59 LUTs, 41 flip-flops and one block RAM in that study. Physical device speed and energy remain open. |
